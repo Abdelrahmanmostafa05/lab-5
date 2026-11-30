@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_table.html" import render_table %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">LAB 5 · {{ code }}</span>
+  <h1>{{ heading }}</h1>
+  <p>{{ intro }}</p>
+</section>
+<div class="report-grid">
+  {% for section in sections %}
+  <section class="panel report-card{{ ' report-wide' if section.wide else '' }}">
+    <div class="section-heading">
+      <div><span class="eyebrow">{{ section.eyebrow }}</span><h2>{{ section.heading }}</h2></div>
+      <span class="result-count">{{ section.rows|length }} row{{ '' if section.rows|length == 1 else 's' }}</span>
+    </div>
+    {% if section.note %}<p class="section-note">{{ section.note }}</p>{% endif %}
+    {% if section.check is defined %}
+    <p class="{{ 'success-message' if section.check else 'alert' }} check-message">
+      {% if section.check %}Same rows as the LEFT JOIN query of Lab 4.{% else %}Different rows from the LEFT JOIN query of Lab 4.{% endif %}
+    </p>
+    {% endif %}
+    {{ render_table(section.rows) }}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

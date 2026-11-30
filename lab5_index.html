@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">LAB 5 · COMPLEX QUERIES</span>
+  <h1>Digging deeper</h1>
+  <p>Subqueries, set operators, CASE and COALESCE over the books, members, loans and reviews of the library.</p>
+</section>
+<section class="feature-grid lab-grid" aria-label="Lab 5 pages">
+  {% for endpoint, page_code, page_name, tools in pages %}
+  <a class="feature-card" href="{{ url_for(endpoint) }}">
+    <span class="card-number">{{ page_code }} / {{ tools|upper }}</span>
+    <h3>{{ page_name }}</h3>
+    <span class="card-arrow">Open page <b aria-hidden="true">→</b></span>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}
